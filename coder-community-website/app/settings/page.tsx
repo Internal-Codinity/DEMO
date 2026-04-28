@@ -596,8 +596,7 @@ export default function SettingsPage() {
                       <div className="flex items-center gap-2">
                         <input
                           type="password"
-                          className="flex-1"
-                          defaultValue="REDACTED_SECRET••••••••••••••••••"
+                          // className="flex-1"                          // defaultValue="REDACTED_SECRET••••••••••••••••••••••••••••••••••••"
                           readOnly
                         />
                         <Button variant="outline" size="sm">
