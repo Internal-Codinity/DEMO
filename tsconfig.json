@@ -1,0 +1,60 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "lib/**/*.ts",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "CODUNITY_",
+    "Codunity",
+    "app-development",
+    "coder-community-website",
+    "coder-social-network",
+    "codium",
+    "compressed-timeline-ui",
+    "developer-community-app",
+    "developer-community-app (1)",
+    "developer-community-app (2)",
+    "developer-platform-design",
+    "developer-portal",
+    "learning-management-system",
+    "learning-platform-design",
+    "live-3d-model-builder",
+    "project-ops-hub-architecture",
+    "softsell-website",
+    "tech-universe-explorer"
+  ]
+}

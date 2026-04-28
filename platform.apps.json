@@ -1,0 +1,180 @@
+{
+  "frontends": [
+    {
+      "slug": "developer-portal",
+      "title": "Developer Portal",
+      "workspace": "@codunity/developer-portal",
+      "sourcePath": "developer-portal",
+      "port": 3101,
+      "runtime": "next"
+    },
+    {
+      "slug": "developer-community-app",
+      "title": "Developer Community App",
+      "workspace": "@codunity/developer-community-app",
+      "sourcePath": "developer-community-app",
+      "port": 3102,
+      "runtime": "next"
+    },
+    {
+      "slug": "developer-community-app-1",
+      "title": "Developer Community App 1",
+      "workspace": "@codunity/developer-community-app-1",
+      "sourcePath": "developer-community-app (1)",
+      "port": 3103,
+      "runtime": "next"
+    },
+    {
+      "slug": "developer-community-app-2",
+      "title": "Developer Community App 2",
+      "workspace": "@codunity/developer-community-app-2",
+      "sourcePath": "developer-community-app (2)",
+      "port": 3104,
+      "runtime": "next"
+    },
+    {
+      "slug": "developer-platform-design",
+      "title": "Developer Platform Design",
+      "workspace": "@codunity/developer-platform-design",
+      "sourcePath": "developer-platform-design",
+      "port": 3105,
+      "runtime": "next"
+    },
+    {
+      "slug": "coder-community-website",
+      "title": "Coder Community Website",
+      "workspace": "@codunity/coder-community-website",
+      "sourcePath": "coder-community-website",
+      "port": 3106,
+      "runtime": "next"
+    },
+    {
+      "slug": "coder-social-network",
+      "title": "Coder Social Network",
+      "workspace": "@codunity/coder-social-network",
+      "sourcePath": "coder-social-network",
+      "port": 3107,
+      "runtime": "next"
+    },
+    {
+      "slug": "learning-management-system",
+      "title": "Learning Management System",
+      "workspace": "@codunity/learning-management-system",
+      "sourcePath": "learning-management-system",
+      "port": 3108,
+      "runtime": "next"
+    },
+    {
+      "slug": "learning-platform-design",
+      "title": "Learning Platform Design",
+      "workspace": "@codunity/learning-platform-design",
+      "sourcePath": "learning-platform-design",
+      "port": 3109,
+      "runtime": "next"
+    },
+    {
+      "slug": "compressed-timeline-ui",
+      "title": "Compressed Timeline UI",
+      "workspace": "@codunity/compressed-timeline-ui",
+      "sourcePath": "compressed-timeline-ui",
+      "port": 3110,
+      "runtime": "next"
+    },
+    {
+      "slug": "project-ops-hub-architecture",
+      "title": "Project Ops Hub Architecture",
+      "workspace": "@codunity/project-ops-hub-architecture",
+      "sourcePath": "project-ops-hub-architecture",
+      "port": 3111,
+      "runtime": "next"
+    },
+    {
+      "slug": "app-development",
+      "title": "App Development",
+      "workspace": "@codunity/app-development",
+      "sourcePath": "app-development",
+      "port": 3112,
+      "runtime": "next"
+    },
+    {
+      "slug": "softsell-website",
+      "title": "Softsell Website",
+      "workspace": "@codunity/softsell-website",
+      "sourcePath": "softsell-website",
+      "port": 3113,
+      "runtime": "next"
+    },
+    {
+      "slug": "tech-universe-explorer",
+      "title": "Tech Universe Explorer",
+      "workspace": "@codunity/tech-universe-explorer",
+      "sourcePath": "tech-universe-explorer",
+      "port": 3114,
+      "runtime": "next"
+    },
+    {
+      "slug": "live-3d-model-builder",
+      "title": "Live 3D Model Builder",
+      "workspace": "@codunity/live-3d-model-builder",
+      "sourcePath": "live-3d-model-builder",
+      "port": 3115,
+      "runtime": "next"
+    },
+    {
+      "slug": "codium-frontend",
+      "title": "Codium Frontend",
+      "workspace": "@codunity/codium-frontend",
+      "sourcePath": "codium/frontend",
+      "port": 3116,
+      "runtime": "next"
+    },
+    {
+      "slug": "codium-leetcode-clone",
+      "title": "Codium LeetCode Clone",
+      "workspace": "@codunity/codium-leetcode-clone",
+      "sourcePath": "codium/leetcode-clone-project",
+      "port": 3117,
+      "runtime": "next"
+    },
+    {
+      "slug": "codunity-frontend",
+      "title": "Codunity Frontend",
+      "workspace": "@codunity/codunity-frontend",
+      "sourcePath": "Codunity/FRONTEND",
+      "port": 3118,
+      "runtime": "vite"
+    }
+  ],
+  "services": [
+    {
+      "title": "Codunity Backend",
+      "workspace": "@codunity/codunity-backend",
+      "sourcePath": "Codunity/BACKEND",
+      "script": "npm run dev --workspace @codunity/codunity-backend"
+    },
+    {
+      "title": "Codium Backend",
+      "workspace": "@codunity/codium-backend",
+      "sourcePath": "codium/backend",
+      "script": "npm run dev --workspace @codunity/codium-backend"
+    },
+    {
+      "title": "Code Sandboxing Service",
+      "workspace": "@codunity/codium-code-sandboxing",
+      "sourcePath": "codium/backend/code_sandboxing",
+      "script": "npm run dev --workspace @codunity/codium-code-sandboxing"
+    },
+    {
+      "title": "App Development Backend",
+      "workspace": "@codunity/app-development-backend",
+      "sourcePath": "app-development/backend",
+      "script": "npm run dev --workspace @codunity/app-development-backend"
+    },
+    {
+      "title": "Codunity Data Workspace",
+      "workspace": "@codunity/codunity-data",
+      "sourcePath": "CODUNITY_",
+      "script": "npm test --workspace @codunity/codunity-data"
+    }
+  ]
+}

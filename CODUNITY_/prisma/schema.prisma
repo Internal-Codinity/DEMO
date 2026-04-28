@@ -1,0 +1,103 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+
+
+model BlogPost {
+  id          String    @id @default(auto()) @map("_id")
+  title       String
+  text        String
+  video       File?     @relation(fields: [videoId], references: [id])
+  videoId     String?
+  tags        String[]
+  thumbnail   File?     @relation(fields: [thumbnailId], references: [id])
+  thumbnailId String?
+  owner       User      @relation(fields: [ownerId], references: [id])
+  ownerId     String
+  likes       Int       @default(0)
+  views       Int       @default(0)
+  isPublished Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  comments    Comment[]
+}
+
+model File {
+  id     String @id @default(auto()) @map("_id")
+  fileId String
+  url    String
+}
+
+model Comment {
+  id        String   @id @default(auto()) @map("_id")
+  text      String
+  owner     User     @relation(fields: [ownerId], references: [id])
+  ownerId   String
+  blogPost  BlogPost @relation(fields: [blogPostId], references: [id])
+  blogPostId String
+  createdAt DateTime @default(now())
+}
+
+model Like {
+  id          String    @id @default(auto()) @map("_id")
+  owner       User      @relation(fields: [ownerId], references: [id])
+  ownerId     String
+  comment     Comment?  @relation(fields: [commentId], references: [id])
+  commentId   String?
+  post        Post?     @relation(fields: [postId], references: [id])
+  postId      String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Subscription {
+  id          String   @id @default(auto()) @map("_id")
+  subscriber  User     @relation("Subscriber", fields: [subscriberId], references: [id])
+  subscriberId String
+  channel     User     @relation("Channel", fields: [channelId], references: [id])
+  channelId   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User {
+  id            String     @id @default(auto()) @map("_id")
+  username      String     @unique @db.Text
+  email         String     @unique @db.Text
+  fullName      String     @db.Text
+  avatar        Avatar?
+  coverImage    CoverImage?
+  description   String     @default("")
+  password      String
+  refreshToken  String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Avatar {
+  fileId        String
+  url           String
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id])
+}
+
+model CoverImage {
+  fileId        String?
+  url           String?
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id])
+}
+
+

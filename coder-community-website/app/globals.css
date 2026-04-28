@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+:root {
+  --background: #1a1a1a;
+  --foreground: #ffffff;
+  --muted: #a1a1a1;
+  --card: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.1);
+  --accent-orange: #ff6f61;
+  --accent-purple: #8b5cf6;
+  --accent-blue: #3b82f6;
+}
+
+body {
+  @apply bg-background text-foreground font-sans;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-bold text-foreground;
+}
+
+h1 {
+  @apply text-5xl md:text-6xl leading-tight;
+}
+
+h2 {
+  @apply text-3xl md:text-4xl;
+}
+
+/* Paragraphs and muted text */
+p {
+  @apply text-muted text-lg;
+}
+
+/* Cards (glassmorphism effect) */
+.card {
+  @apply bg-card border border-border rounded-lg;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  @apply bg-opacity-80;
+}
+
+/* Buttons */
+.button,
+button {
+  @apply rounded-lg px-4 py-2 text-lg font-medium transition-all duration-300;
+}
+
+.button-primary {
+  @apply text-white;
+  background: linear-gradient(90deg, var(--accent-orange), var(--accent-purple));
+}
+
+.button-primary:hover {
+  @apply opacity-90;
+}
+
+.button-secondary {
+  @apply bg-card text-foreground border border-border;
+}
+
+.button-secondary:hover {
+  @apply bg-opacity-80;
+}
+
+/* Inputs */
+input,
+textarea {
+  @apply bg-card text-foreground border border-border rounded-lg p-3;
+}
+
+input:focus,
+textarea:focus {
+  @apply outline-none;
+  border-color: var(--accent-purple);
+}
+
+/* Lists */
+ul,
+ol {
+  @apply text-muted;
+}
+
+li {
+  @apply mb-2;
+}
+
+/* Hover effects for interactive elements */
+a,
+button,
+[role="button"] {
+  @apply transition-opacity duration-300;
+}
+
+a:hover,
+button:hover,
+[role="button"]:hover {
+  @apply opacity-90;
+}
+
+/* Ensure shadcn components inherit these styles */
+@layer components {
+  .btn {
+    @apply button;
+  }
+
+  .btn-primary {
+    @apply button-primary;
+  }
+
+  .btn-secondary {
+    @apply button-secondary;
+  }
+
+  .card {
+    @apply card;
+  }
+}

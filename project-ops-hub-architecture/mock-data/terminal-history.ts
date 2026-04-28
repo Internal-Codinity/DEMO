@@ -1,0 +1,16 @@
+export const mockTerminalHistory = [
+  "Welcome to ProjectOps Hub Terminal",
+  "Type 'help' to see available commands",
+  "",
+  "$ ls",
+  "app/\ncomponents/\nlib/\npublic/\nstyles/\npackage.json\ntsconfig.json",
+  "",
+  "$ pwd",
+  "/home/user/projects/projectops-hub",
+  "",
+  "$ echo Hello, ProjectOps Hub!",
+  "Hello, ProjectOps Hub!",
+  "",
+  "$ date",
+  new Date().toString(),
+]

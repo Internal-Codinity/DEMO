@@ -1,0 +1,49 @@
+{
+  "name": "codunity-platform",
+  "private": true,
+  "packageManager": "npm@10.9.3",
+  "workspaces": [
+    "CODUNITY_",
+    "Codunity/BACKEND",
+    "Codunity/FRONTEND",
+    "app-development",
+    "app-development/backend",
+    "coder-community-website",
+    "coder-social-network",
+    "codium/backend",
+    "codium/backend/code_sandboxing",
+    "codium/frontend",
+    "codium/leetcode-clone-project",
+    "compressed-timeline-ui",
+    "developer-community-app",
+    "developer-community-app (1)",
+    "developer-community-app (2)",
+    "developer-platform-design",
+    "developer-portal",
+    "learning-management-system",
+    "learning-platform-design",
+    "live-3d-model-builder",
+    "project-ops-hub-architecture",
+    "softsell-website",
+    "tech-universe-explorer"
+  ],
+  "scripts": {
+    "dev": "NEXT_IGNORE_INCORRECT_LOCKFILE=1 next dev -p ${SHELL_PORT:-3001}",
+    "dev:shell": "NEXT_IGNORE_INCORRECT_LOCKFILE=1 next dev -p ${SHELL_PORT:-3000}",
+    "dev:all": "node scripts/dev-all.mjs",
+    "build": "NEXT_IGNORE_INCORRECT_LOCKFILE=1 next build",
+    "build:workspaces": "npm run build --workspaces --if-present",
+    "start": "NEXT_IGNORE_INCORRECT_LOCKFILE=1 next start -p ${SHELL_PORT:-3000}"
+  },
+  "dependencies": {
+    "next": "15.2.6",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

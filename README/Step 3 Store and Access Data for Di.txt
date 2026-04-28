@@ -1,0 +1,64 @@
+Step 3: Store and Access Data for Display
+You need to store these metrics and logs in a format that can be easily queried and visualized. Options include:
+
+Amazon CloudWatch Logs Insights: Use queries to search and filter log data.
+AWS RDS or DynamoDB: Store aggregated log and metric data.
+AWS S3: Store logs and reports for long-term analysis.
+
+
+
+
+
+
+Step 4: Visualization and Data Display
+2. Data Visualization:
+Use charts to visualize the metrics. Libraries like Chart.js or D3.js can help you plot graphs of CPU usage, memory usage, and error rates over time.
+
+Line Graphs for CPU, Memory, and Network Traffic over time.
+Pie Charts for resource distribution (e.g., disk usage, memory consumption).
+Bar Graphs for comparing error rates or anomalies per time interval.
+Example Dashboard Sections:
+
+System Performance Overview: CPU, memory, and disk usage plotted as time-series data.
+Network Traffic Monitor: Network In/Out data displayed in line graphs.
+Anomalies Section: Highlighted anomalies (e.g., CPU spikes, unauthorized access attempts).
+Log Viewer: Display the most recent or significant logs, especially error logs or unusual patterns.
+3. Backend Logic:
+AWS SDK: Use the AWS SDK to fetch data from CloudWatch Metrics and Logs.
+Node.js/Express: Create API endpoints to retrieve and send the metrics and logs data to the frontend.
+Example of how to fetch CloudWatch metrics with AWS SDK:
+
+javascript
+Copy code
+const AWS = require('aws-sdk');
+const cloudwatch = new AWS.CloudWatch({ region: 'us-east-1' });
+
+
+const params = {
+  StartTime: new Date(new Date() - 24 * 60 * 60 * 1000), // Last 24 hours
+  EndTime: new Date(),
+  MetricName: 'CPUUtilization',
+  Namespace: 'AWS/EC2',
+  Period: 300, // 5-minute intervals
+  Statistics: ['Average'],
+  Dimensions: [
+    {
+      Name: 'InstanceId',
+      Value: 'i-1234567890abcdef0'
+    }
+  ]
+};
+
+cloudwatch.getMetricStatistics(params, (err, data) => {
+  if (err) {
+    console.error("Error fetching metrics", err);
+  } else {
+    console.log("Metrics data:", data);
+    // Send data to frontend or process it further
+  }
+});
+This retrieves the average CPU utilization of an EC2 instance for the last 24 hours.
+
+4. Highlight Anomalies:
+Use conditional logic in your backend to check whether metric values exceed defined thresholds.
+If an anomaly is detected (e.g., CPU > 80%), trigger alerts and display it on the dashboard.
